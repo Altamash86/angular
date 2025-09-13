@@ -1,0 +1,19 @@
+<app-header />
+
+<main>
+  <ul id="users">
+    @for(user of users; track user.id){
+      <li>
+        <app-user [users] = "user" (select)="onUserSelect($event)" [selected] = "id === user.id" />
+      </li>
+    }
+  </ul>
+
+  @if (userName){
+    <app-tasks [userId] = "userName.id"  [name]=userName.name/>
+  } @else{
+     <p id = "fallback">Select User to see its name</p>
+  }
+  
+
+</main>
